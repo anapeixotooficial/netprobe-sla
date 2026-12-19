@@ -1,0 +1,13 @@
+services:
+  netprobe-sla:
+    build: .
+    container_name: netprobe-sla
+    ports:
+      - "3080:3080"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3080"
+      PROBE_INTERVAL_MS: "15000"
+      WINDOW_SIZE: "200"
+      ALERT_COOLDOWN_MS: "60000"
+    restart: unless-stopped

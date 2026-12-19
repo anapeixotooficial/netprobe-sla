@@ -1,0 +1,42 @@
+{
+  "name": "netprobe-sla",
+  "version": "0.1.0",
+  "description": "Active HTTP/TCP/DNS uptime and latency monitor with p50/p95/p99 metrics, SLA breach alerts, and Statuspage.",
+  "license": "Apache-2.0",
+  "author": "Ana Peixoto",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src scripts tests",
+    "test": "vitest run",
+    "sla-demo": "tsx scripts/sla-demo.ts",
+    "build:manual": "tsx scripts/build-manual.ts",
+    "build:tcc": "tsx scripts/build-tcc.ts",
+    "build:pptx": "tsx scripts/build-pptx.ts",
+    "build:docs": "tsx scripts/build-manual.ts && tsx scripts/build-tcc.ts && tsx scripts/build-pptx.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "fastify": "^5.3.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.1",
+    "@types/node": "^22.15.3",
+    "docx": "^9.5.0",
+    "eslint": "^9.25.1",
+    "globals": "^16.0.0",
+    "marked": "^15.0.11",
+    "pptxgenjs": "^3.12.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.1",
+    "vitest": "^3.1.2"
+  }
+}
